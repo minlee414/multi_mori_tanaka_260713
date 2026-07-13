@@ -1,0 +1,38 @@
+# Abaqus generated files
+*.abq
+*.com
+*.dat
+*.fil
+*.023
+*.lck
+*.log
+*.mdl
+*.msg
+*.odb
+*.pac
+*.prt
+*.res
+*.sel
+*.sim
+*.sta
+*.stt
+
+# Fortran compiler output
+*.dll
+*.exp
+*.lib
+*.mod
+*.obj
+
+# Python cache and local editor files
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+
+# Confidential or local-only data
+private_data/
+company_data/
+raw_ct/
+raw_rt/
+

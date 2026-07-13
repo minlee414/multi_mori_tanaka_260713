@@ -1,0 +1,18 @@
+Stage 1 expected values (example properties; calibration required)
+
+Unit system: mm-N-MPa
+E = 70000 MPa
+nu = 0.3
+Cube size = 1 mm x 1 mm x 1 mm
+Prescribed XMAX displacement U1 = 0.001 mm
+
+Nominal final values:
+E11 = 0.001
+S11 = 70 MPa
+S22 = 0 MPa
+S33 = 0 MPa
+Loaded-face total reaction magnitude = 70 N
+
+Formal pass condition:
+Built-in *Elastic and UMAT S11, S22, S33, and signed RF1 satisfy
+abs(a-b) <= 1.0e-6 + 1.0e-6 * max(abs(a), abs(b)).

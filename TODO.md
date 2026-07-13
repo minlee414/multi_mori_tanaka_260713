@@ -2,21 +2,25 @@
 
 ## Immediate priority
 
-- [ ] Create repository skeleton.
-- [ ] Add `.gitignore` for Abaqus output files.
-- [ ] Add root `README.md` explaining project scope, security constraints, and stage workflow.
-- [ ] Add `PROJECT_CONTEXT.md`, `PRODUCT_SPEC.md`, `TECH_SPEC.md`, `IMPLEMENTATION_PLAN.md`, and `TODO.md` to repo root.
-- [ ] Create `src/stage1_elastic/`.
-- [ ] Add `umat_elastic_v1.for`.
-- [ ] Create `tests/abaqus_inp/stage1/`.
-- [ ] Add compact `single_elastic_umat.inp` with no dangerous blank lines.
-- [ ] Add compact `single_elastic_builtin.inp` with no dangerous blank lines.
-- [ ] Add `run_stage1.bat`.
-- [ ] Add `docs/verification/stage1_elastic.md`.
+- [x] Create repository skeleton.
+- [x] Add `.gitignore` for Abaqus output files.
+- [x] Add root `README.md` explaining project scope, security constraints, and stage workflow.
+- [x] Add `PROJECT_CONTEXT.md`, `PRODUCT_SPEC.md`, `TECH_SPEC.md`, `IMPLEMENTATION_PLAN.md`, and `TODO.md` to repo root.
+- [x] Create `src/stage1_elastic/`.
+- [x] Add `umat_elastic_v1.for`.
+- [x] Create `tests/abaqus_inp/stage1/`.
+- [x] Add compact `single_elastic_umat.inp` with no dangerous blank lines.
+- [x] Add compact `single_elastic_builtin.inp` with no dangerous blank lines.
+- [x] Add `run_stage1.bat`.
+- [x] Add `docs/verification/stage1_elastic.md`.
+
+Current status: Stage 1 files and automated ODB comparison are implemented and
+statically checked. Solver execution remains required in a configured Abaqus
+2022 and Intel Fortran/oneAPI environment before Stage 1 is declared verified.
 
 ## Stage 0: Environment
 
-- [ ] Document confirmed environment:
+- [x] Document target/previously confirmed environment:
   - Abaqus 2022
   - Abaqus/Standard
   - Windows 10
@@ -24,31 +28,31 @@
   - Intel Fortran/oneAPI expected
   - mm-N-MPa
   - working path `D:\minlee\00_project\01_ADC\260710_umat`
-- [ ] Add command for checking user-subroutine setup:
+- [x] Add command for checking user-subroutine setup:
 
 ```bat
 abaqus verify -user_std
 ```
 
-- [ ] Document common setup failures and fixes.
+- [x] Document common setup failures and fixes.
 
 ## Stage 1: Elastic UMAT
 
-- [ ] Ensure UMAT uses Abaqus 2022-compatible signature.
-- [ ] Ensure `INCLUDE 'ABA_PARAM.INC'` is present.
-- [ ] Read:
+- [x] Ensure UMAT uses Abaqus 2022-compatible signature.
+- [x] Ensure `INCLUDE 'ABA_PARAM.INC'` is present.
+- [x] Read:
   - `E = PROPS(1)`
   - `NU = PROPS(2)`
-- [ ] Validate:
+- [x] Validate:
   - `E > 0`
   - `-1 < NU < 0.5`
-- [ ] Compute:
+- [x] Compute:
   - `MU = E/(2*(1+NU))`
   - `LAMBDA = E*NU/((1+NU)*(1-2*NU))`
-- [ ] Zero `DDSDDE` before assignment.
-- [ ] Fill isotropic elastic stiffness.
-- [ ] Use `MU`, not `2*MU`, for engineering shear entries.
-- [ ] Update stress incrementally:
+- [x] Zero `DDSDDE` before assignment.
+- [x] Fill isotropic elastic stiffness.
+- [x] Use `MU`, not `2*MU`, for engineering shear entries.
+- [x] Update stress incrementally:
 
 ```fortran
 STRESS(I) = STRESS(I) + DDSDDE(I,J)*DSTRAN(J)
@@ -61,13 +65,13 @@ STRESS(I) = STRESS(I) + DDSDDE(I,J)*DSTRAN(J)
 
 ## Stage 1 `.inp` cleanup checklist
 
-- [ ] No blank lines between `*User Material` and constants.
-- [ ] No blank lines inside `*Material` block.
-- [ ] No blank lines inside `*Solid Section` block.
-- [ ] No blank lines inside `*Boundary` block.
-- [ ] ASCII only.
-- [ ] No Korean comments in `.inp`.
-- [ ] Job names are ASCII and simple.
+- [x] No blank lines between `*User Material` and constants.
+- [x] No blank lines inside `*Material` block.
+- [x] No blank lines inside `*Solid Section` block.
+- [x] No blank lines inside `*Boundary` block.
+- [x] ASCII only.
+- [x] No Korean comments in `.inp`.
+- [x] Job names are ASCII and simple.
 
 ## Stage 2: Tensor utilities
 
